@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $d,d_E,t$, let $U$ be Haar distributed on $\\mathrm U(dd_E)$.",
+      "id": "domains-and-haar",
+      "lean_fragment": "noncomputable def CHaarConcatenation.moment (d e t : ℕ) [NeZero e] :\n    Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n      ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n  letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := cHaarUnitaryCompactSpace\n  letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := borel _\n  letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := ⟨rfl⟩\n  fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n    (∏ s : Fin t,\n      CHaarConcatenation.channel d e U.val (Matrix.single (c.1 s) (c.2 s) 1) (r.1 s) (r.2 s))\n        ∂(Measure.haarMeasure ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With a fixed pure environment state $\\nu_E=|0\\rangle\\langle0|$ on $\\mathbb C^{d_E}$, define the channel\n$$\n\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes \\nu_E)U^\\dagger\\right],\\qquad X\\in M_d(\\mathbb C).\n$$",
+      "id": "pure-environment-channel",
+      "lean_fragment": "noncomputable def CHaarConcatenation.channel (d e : ℕ) [NeZero e]\n    (U : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  let joint := U * Matrix.kroneckerMap (· * ·) X\n    (Matrix.single 0 0 1 : Matrix (Fin e) (Fin e) ℂ) * star U\n  fun a c => ∑ b : Fin e, joint (a, b) (c, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\widehat T_{d,d_E}^{(t)}$ be the matrix of the averaged map $\\mathbb E_U[\\Lambda_U^{\\otimes t}]$ in the tensor-product matrix-unit basis.",
+      "id": "tensor-moment",
+      "lean_fragment": "noncomputable def CHaarConcatenation.moment (d e t : ℕ) [NeZero e] :\n    Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n      ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n  letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := cHaarUnitaryCompactSpace\n  letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := borel _\n  letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := ⟨rfl⟩\n  fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n    (∏ s : Fin t,\n      CHaarConcatenation.channel d e U.val (Matrix.single (c.1 s) (c.2 s) 1) (r.1 s) (r.2 s))\n        ∂(Measure.haarMeasure ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its $k$-th power gives the order-$t$ moment of $k$ independently sampled channel-Haar (cHaar) channels composed in succession.",
+      "id": "independent-concatenation",
+      "lean_fragment": "    ∀ k k' : ℕ, 1 ≤ k → k ≤ k' →\n      CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k') ≤\n        CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The squared Hilbert–Schmidt norm is $\\|M\\|_{\\mathrm{HS}}^2=\\operatorname{Tr}(M^\\dagger M)=\\sum_{r,c}|M_{r,c}|^2$.",
+      "id": "squared-hilbert-schmidt-norm",
+      "lean_fragment": "noncomputable def CHaarConcatenation.hsNormSq {ι : Type*} [Fintype ι]\n    (M : Matrix ι ι ℂ) : ℝ :=\n  ∑ r, ∑ c, Complex.normSq (M r c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $d,d_E,t\\ge 1$ and $1\\le k\\le k'$,\n$$\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k'}\\bigr\\|_{\\mathrm{HS}}^2\n\\le\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k}\\bigr\\|_{\\mathrm{HS}}^2\\,?\n$$",
+      "id": "universal-concatenation-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d e t : ℕ) [NeZero e], 1 ≤ d → 1 ≤ t →\n    ∀ k k' : ℕ, 1 ≤ k → k ≤ k' →\n      CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k') ≤\n        CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-220df8e5a45aceff9f81f73ca467283ac65ea661",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the affirmative concatenation clause of Eq. (B93) using a pure ancilla, the averaged tensor-power map, ordinary matrix powers and the squared Hilbert–Schmidt norm.",
+      "credit": "Matthew Duschenes, Diego García-Martín, Zoë Holmes and M. Cerezo pose the question in Appendix B of arXiv:2511.12700v2. TrureTuring supplies the later formal counterexample at d = e = t = 2, k = 4 and k′ = 5.",
+      "motivation": "The cHaar ensemble interpolates between unitary Haar and depolarizing behavior. The authors ask whether composing more independent cHaar channels always decreases or preserves a moment norm at finite dimensions.",
+      "statement": "For positive integers $d,d_E,t$, let $U$ be Haar distributed on $\\mathrm U(dd_E)$. With a fixed pure environment state $\\nu_E=|0\\rangle\\langle0|$ on $\\mathbb C^{d_E}$, define the channel\n$$\n\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes \\nu_E)U^\\dagger\\right],\\qquad X\\in M_d(\\mathbb C).\n$$\nLet $\\widehat T_{d,d_E}^{(t)}$ be the matrix of the averaged map $\\mathbb E_U[\\Lambda_U^{\\otimes t}]$ in the tensor-product matrix-unit basis. Its $k$-th power gives the order-$t$ moment of $k$ independently sampled channel-Haar (cHaar) channels composed in succession.\n\nIs it true that for every $d,d_E,t\\ge 1$ and $1\\le k\\le k'$,\n$$\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k'}\\bigr\\|_{\\mathrm{HS}}^2\n\\le\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k}\\bigr\\|_{\\mathrm{HS}}^2\\,?\n$$",
+      "title": "Channel-Haar moment norm monotonicity under concatenation"
+    },
+    "zh": {
+      "contribution": "冻结目标固定式 (B93) 的串接断言，采用纯态环境、张量幂的平均映射、矩阵幂和希尔伯特–施密特范数平方。",
+      "credit": "Matthew Duschenes、Diego García-Martín、Zoë Holmes 与 M. Cerezo 在 arXiv:2511.12700v2 附录 B 提出该猜想。后续 TrureTuring 的形式化反例取 d = e = t = 2、k = 4、k′ = 5。",
+      "motivation": "信道 Haar 系综在酉 Haar 系综和退极化系综之间插值。原作者问，在有限维且矩阶数固定时，多串接几个独立抽取的信道是否总使矩算子范数不增。",
+      "statement": "设 $d,d_E,t$ 为正整数，$U$ 按 Haar 概率测度从 $\\mathrm U(dd_E)$ 抽取。在 $\\mathbb C^{d_E}$ 上固定纯态环境 $\\nu_E=|0\\rangle\\langle0|$，定义信道\n$$\n\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes \\nu_E)U^\\dagger\\right],\\qquad X\\in M_d(\\mathbb C).\n$$\n记 $\\widehat T_{d,d_E}^{(t)}$ 为平均映射 $\\mathbb E_U[\\Lambda_U^{\\otimes t}]$ 在矩阵单位的张量积基下的矩阵。其 $k$ 次幂给出依次串接 $k$ 个独立抽取的信道 Haar（cHaar）信道的 $t$ 阶矩。\n\n是否对所有 $d,d_E,t\\ge 1$ 和 $1\\le k\\le k'$ 都有\n$$\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k'}\\bigr\\|_{\\mathrm{HS}}^2\n\\le\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k}\\bigr\\|_{\\mathrm{HS}}^2\\,?\n$$",
+      "title": "信道 Haar 矩算子的范数在串接下是否单调不增"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042408-8236-chaar-concatenation-monotonicity",
+  "review_scope": {
+    "boundary_cases": "The quantifiers admit unit dimensions, first moments, single concatenations and equal counts. Equal counts compare identical matrix powers.",
+    "correspondence": {
+      "conclusion": "The squared norm of the k′-th matrix power is at most that of the k-th matrix power for every admissible instance.",
+      "correspondence": "The finite environment sum implements the partial trace, the Haar integral surrounds the product of t matrix coefficients, and the sum of squared moduli is exactly the Hilbert–Schmidt norm squared.",
+      "definitions": "Use Haar measure on the joint unitary group, the coordinate-zero pure environment projector, the partial trace, a single-draw tensor moment and the squared Hilbert–Schmidt norm in an orthonormal basis.",
+      "hypotheses": "The system and environment dimensions and moment order are positive integers. The same dimensions and order occur on both sides, with positive counts satisfying k ≤ k′.",
+      "reviewer": "site-review-HKPrlPuYAS5rK7Sgdbc_vq3dGd5QFcjmzSoUXo2hEus",
+      "scope": "The target records the finite-dimensional concatenation clause. Appendix B also poses an environment-dimension comparison and a cHaar versus Haar upper bound.",
+      "source_statement": "Appendix B, Conjecture 1, p. 32, second inequality in Eq. (B93), with cHaar defined by Eqs. (35)–(37) and successive channels defined in Eq. (11)."
+    },
+    "dependencies": "The proposition imports Mathlib and defines its cHaar objects locally. The source correspondence uses Eqs. (8)–(11) and (35)–(37) and the norm convention before Eq. (16).",
+    "domains": "All dimensions, moment orders and counts are natural numbers, with NeZero e encoding e ≥ 1. The unitary, channel and moment matrices have complex entries, and their squared norms are real.",
+    "nonvacuity": "The least positive values are admissible, as is d = e = t = 2 with k = 4 and k′ = 5, the instance used by the fixed counterexample.",
+    "preparer": "site-publication-220df8e5a45aceff9f81f73ca467283ac65ea661",
+    "reviewer": "site-review-HKPrlPuYAS5rK7Sgdbc_vq3dGd5QFcjmzSoUXo2hEus",
+    "source_sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814",
+    "target_digest": "099ca132f75272483266577e0e5b12844a1d0f4f1a716dde88f9be20b519f214"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Duschenes",
+      "Diego García-Martín",
+      "Zoë Holmes",
+      "M. Cerezo"
+    ],
+    "locator": "Appendix B, Conjecture 1 (Hierarchy of Haar, cHaar, Depolarize Ensembles), p. 32, Eq. (B93), second inequality.",
+    "path": "README.md",
+    "prior_credit": "Duschenes, García-Martín, Holmes and Cerezo posed the concatenation inequality. TrureTuring refutes it with an exact finite-dimensional counterexample in CHaarConcatenationNonmonotone.result at the cited fixed revision.",
+    "revision": "220df8e5a45aceff9f81f73ca467283ac65ea661",
+    "sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814"
+  },
+  "source_digest": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814",
+  "sources": {
+    "README.md": {
+      "sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MeasureTheory TopologicalSpace\nopen scoped BigOperators Kronecker Matrix.Norms.Elementwise\n\nprivate theorem cHaarUnitaryCompactSpace {n : Type*} [Fintype n] [DecidableEq n] :\n    CompactSpace (Matrix.unitaryGroup n ℂ) := by\n  apply isCompact_iff_compactSpace.mp\n  apply Metric.isCompact_of_isClosed_isBounded\n  · exact isClosed_unitary (R := Matrix n n ℂ)\n  · apply (Metric.isBounded_closedBall (x := (0 : Matrix n n ℂ)) (r := 1)).subset\n    intro U hU\n    simp only [Metric.mem_closedBall, dist_zero_right]\n    rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]\n    exact entry_norm_bound_of_unitary hU\n\n/-- Conjugate with a pure environment in coordinate zero and trace out that environment. -/\nnoncomputable def CHaarConcatenation.channel (d e : ℕ) [NeZero e]\n    (U : Matrix (Fin d × Fin e) (Fin d × Fin e) ℂ)\n    (X : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  let joint := U * Matrix.kroneckerMap (· * ·) X\n    (Matrix.single 0 0 1 : Matrix (Fin e) (Fin e) ℂ) * star U\n  fun a c => ∑ b : Fin e, joint (a, b) (c, b)\n\n/-- Average the t-fold tensor power in the matrix-unit basis using one Haar draw. -/\nnoncomputable def CHaarConcatenation.moment (d e t : ℕ) [NeZero e] :\n    Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n      ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n  letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := cHaarUnitaryCompactSpace\n  letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := borel _\n  letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin e) ℂ) := ⟨rfl⟩\n  fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin e) ℂ,\n    (∏ s : Fin t,\n      CHaarConcatenation.channel d e U.val (Matrix.single (c.1 s) (c.2 s) 1) (r.1 s) (r.2 s))\n        ∂(Measure.haarMeasure ⊤)\n\nnoncomputable def CHaarConcatenation.hsNormSq {ι : Type*} [Fintype ι]\n    (M : Matrix ι ι ℂ) : ℝ :=\n  ∑ r, ∑ c, Complex.normSq (M r c)\n\n/-- Appendix B, Conjecture 1, the concatenation inequality in (B93). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d e t : ℕ) [NeZero e], 1 ≤ d → 1 ≤ t →\n    ∀ k k' : ℕ, 1 ≤ k → k ≤ k' →\n      CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k') ≤\n        CHaarConcatenation.hsNormSq ((CHaarConcatenation.moment d e t) ^ k)\n",
+    "state": "preparing",
+    "target_digest": "099ca132f75272483266577e0e5b12844a1d0f4f1a716dde88f9be20b519f214"
+  },
+  "target_id": "proposition"
+}

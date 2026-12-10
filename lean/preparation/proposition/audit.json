@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimensions d = 1 and e = 1 and the order t = 1 remain admissible. The assumptions exclude each zero dimension and order.",
+      "clause": "domains-and-haar",
+      "conclusion": "At every positive choice of dimensions and order the same cHaar construction supplies the moment on both sides of the inequality.",
+      "definitions": "The product Fin d × Fin e indexes a complex Hilbert space of dimension d times e. Its unitary matrix group is the group denoted U(dd_E) in the paper.",
+      "dependencies": "The frozen file imports Mathlib. Its compactness lemma for the finite complex unitary group supplies the compact-space instance used for normalized Haar measure.",
+      "hypotheses": "The unitary is sampled from normalized Haar measure. Compactness, the Borel structure and normalization at the whole group support the probability integral in moment.",
+      "nonvacuity": "Taking d = e = t = 1 and k = k′ = 1 instantiates all hypotheses. The quantified family also includes d = e = t = 2.",
+      "quantifiers": "The target ranges over natural d, e and t. The inequalities 1 ≤ d and 1 ≤ t and the instance NeZero e give the positive integers required by the manuscript.",
+      "scope_and_credit": "The dimensions refer to the system and environment of the cHaar ensemble in Duschenes, García-Martín, Holmes and Cerezo, §III.A and Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e = 1 there is one environment coordinate and the trace sum returns the unitary-conjugated system matrix. The definition also admits d = 1.",
+      "clause": "pure-environment-channel",
+      "conclusion": "Summing joint (a,b) (c,b) over a common environment index b leaves the system row a and column c and implements the partial trace in Eq. (35).",
+      "definitions": "Matrix.single 0 0 1 is the rank-one orthogonal projector onto coordinate zero in Fin e. The joint matrix uses the Kronecker product followed by unitary conjugation with star U.",
+      "dependencies": "The definition uses Mathlib matrix multiplication, the Kronecker product, conjugate transpose for star, and a finite sum over Fin e.",
+      "hypotheses": "The environment dimension is nonzero, so coordinate zero exists. The ensemble samples the full joint unitary group and holds the pure environment projector fixed.",
+      "nonvacuity": "The product space admits the identity unitary for every admissible dimension, and the matrix unit at the zero system coordinate is an example input.",
+      "quantifiers": "The channel accepts each matrix X on the d-dimensional system for each sampled unitary on the tensor product of system and environment.",
+      "scope_and_credit": "Equation (35) gives the Stinespring convention. The authors note that Haar invariance makes the choice of fixed pure environment state arbitrary, so coordinate zero represents their ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1 the product has one factor. The positive-order restriction lies in the target quantifier and no lower bound beyond one is required.",
+      "clause": "tensor-moment",
+      "conclusion": "The integral of each product of matrix coefficients is the matrix of E_U[Λ_U^⊗t] in the orthonormal tensor-product matrix-unit basis.",
+      "definitions": "The two functions in a row or column pair select the ket and bra coordinates across all t copies. The input for each copy is the corresponding matrix unit Matrix.single.",
+      "dependencies": "The moment uses the frozen channel, the unitary group with its Borel structure and the Haar integral. Each coefficient of the finite product is continuous in U on the compact group.",
+      "hypotheses": "A single integration variable U surrounds the product over Fin t. Every tensor factor therefore uses the same sampled Stinespring unitary.",
+      "nonvacuity": "For d = t = 2 the system tensor power has dimension four and its operator space has dimension sixteen, giving a finite 16 by 16 moment matrix.",
+      "quantifiers": "The construction applies for all positive t and for every row and column of the linear map on the space of operators on t system copies.",
+      "scope_and_credit": "The t-copy average is the moment construction in §II.A, Eqs. (8)–(9), specialized to cHaar in §III.A, Eqs. (36)–(37).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound permits one stage and equal counts. The condition k ≤ k′ makes k′ positive whenever k is positive.",
+      "clause": "independent-concatenation",
+      "conclusion": "The k-th power gives the t-th moment of k composed cHaar channels. The target compares it to the corresponding power for k′ composed channels.",
+      "definitions": "Matrix powers compose the averaged map in the common matrix-unit basis. Independence across stages makes the averaged product for successive stages the product of their averages.",
+      "dependencies": "Equation (11) justifies using a power of the moment matrix. In the frozen target both powers are ordinary matrix powers of CHaarConcatenation.moment.",
+      "hypotheses": "Every stage has the same Haar channel law and uses an independent draw. Replicas within an individual stage share that stage’s draw.",
+      "nonvacuity": "The pair k = 4 and k′ = 5 is admissible at d = e = t = 2 and compares successive positive matrix powers.",
+      "quantifiers": "The same d, e and t are held fixed, and k and k′ range over natural concatenation counts with 1 ≤ k ≤ k′.",
+      "scope_and_credit": "The concatenation convention is stated immediately before Eq. (11). Its use here expresses the second comparison in Eq. (B93) at fixed dimensions and order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The double sum also applies when there is only one system matrix unit. When k = k′ the two evaluations coincide.",
+      "clause": "squared-hilbert-schmidt-norm",
+      "conclusion": "The sums produce real squared norms with the exact normalization in the paper. No dimension-dependent normalization enters the comparison.",
+      "definitions": "The Hilbert–Schmidt norm squared equals Tr(M†M). Expanding the trace in an orthonormal basis gives the sum of squared entry moduli as implemented by Complex.normSq.",
+      "dependencies": "The definition uses Mathlib finite sums and Complex.normSq. The equality with the trace formula follows by expanding the diagonal of M†M.",
+      "hypotheses": "Both powers use the orthonormal tensor-product matrix-unit basis. The finite row and column index types make the entry sums finite.",
+      "nonvacuity": "For an identity matrix on a nonempty index set, the squared norm counts the diagonal entries, so this definition gives concrete positive values.",
+      "quantifiers": "The norm applies to each complex matrix of the averaged map and to each power of that matrix appearing in the two sides of the conjecture.",
+      "scope_and_credit": "The paper adopts the Hilbert–Schmidt norm in §II.A and displays the squared norm in Appendix B, Eq. (B93).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal counts give equality, and d = 1, e = 1, t = 1 and k = 1 are admitted. The target includes finite pairs of strictly increasing counts.",
+      "clause": "universal-concatenation-inequality",
+      "conclusion": "The second inequality of Eq. (B93) places the larger power k′ on the left of ≤ and the smaller power k on the right. The frozen Lean proposition has this direction.",
+      "definitions": "The expressions on either side are the squared Hilbert–Schmidt norms of powers of the very same normalized channel-Haar moment matrix.",
+      "dependencies": "Discharging this obligation requires a proof of the universal proposition or a proof of its negation. Its statement uses only the frozen channel, moment, norm and matrix powers.",
+      "hypotheses": "The fixed pure ancilla, normalized Haar measure, tensor copies sharing one draw and independence of different concatenated channels are the source conventions.",
+      "nonvacuity": "At d = e = t = 2 the pair k = 4 and k′ = 5 meets all premises. The cited TrureTuring result uses that instance to refute the universal claim.",
+      "quantifiers": "The source asks for all finite positive system and environment dimensions, orders and concatenation counts. Lean has one shared d, e and t and requires 1 ≤ k ≤ k′.",
+      "scope_and_credit": "The authors pose this finite concatenation comparison in Appendix B. The Haar upper bound and the environment-dimension comparison have separate source coordinates. The fixed TrureTuring result supplies the subsequent disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b25b69cff26d16f068a5fca2df50c4eb6abc999f7ed070b80e4bd6c54d52d44a",
+  "repository": "lean4human/L4H-20261210-042408-8236-chaar-concatenation-monotonicity",
+  "reviewer_operation": "site-review-HKPrlPuYAS5rK7Sgdbc_vq3dGd5QFcjmzSoUXo2hEus",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript spells out the affirmative finite-dimensional concatenation clause in Eq. (B93). The checked clauses cover the positive dimensions and order, normalized Haar sampling, the pure environment and partial trace, the shared draw in each tensor moment, independent draws across stages, the Hilbert–Schmidt normalization and the ordered universal comparison. The original paper states the finite comparison as a conjecture, its Theorem 1 addresses the asymptotic hierarchy, and the later fixed TrureTuring declaration refutes this same finite proposition.",
+  "source_digest": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814",
+  "target_id": "proposition"
+}

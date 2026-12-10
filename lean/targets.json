@@ -24,6 +24,30 @@
           "value": "这个不等式问的是，在系统维数、环境维数和矩阶数固定时，增加独立随机信道的层数是否总会使系综矩算子的希尔伯特–施密特范数不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers admit unit dimensions, first moments, single concatenations and equal counts. Equal counts compare identical matrix powers.",
+        "correspondence": {
+          "conclusion": "The squared norm of the k′-th matrix power is at most that of the k-th matrix power for every admissible instance.",
+          "correspondence": "The finite environment sum implements the partial trace, the Haar integral surrounds the product of t matrix coefficients, and the sum of squared moduli is exactly the Hilbert–Schmidt norm squared.",
+          "definitions": "Use Haar measure on the joint unitary group, the coordinate-zero pure environment projector, the partial trace, a single-draw tensor moment and the squared Hilbert–Schmidt norm in an orthonormal basis.",
+          "hypotheses": "The system and environment dimensions and moment order are positive integers. The same dimensions and order occur on both sides, with positive counts satisfying k ≤ k′.",
+          "reviewer": "site-review-HKPrlPuYAS5rK7Sgdbc_vq3dGd5QFcjmzSoUXo2hEus",
+          "scope": "The target records the finite-dimensional concatenation clause. Appendix B also poses an environment-dimension comparison and a cHaar versus Haar upper bound.",
+          "source_statement": "Appendix B, Conjecture 1, p. 32, second inequality in Eq. (B93), with cHaar defined by Eqs. (35)–(37) and successive channels defined in Eq. (11)."
+        },
+        "dependencies": "The proposition imports Mathlib and defines its cHaar objects locally. The source correspondence uses Eqs. (8)–(11) and (35)–(37) and the norm convention before Eq. (16).",
+        "domains": "All dimensions, moment orders and counts are natural numbers, with NeZero e encoding e ≥ 1. The unitary, channel and moment matrices have complex entries, and their squared norms are real.",
+        "evidence": {
+          "audit_sha256": "1999371c85fa530240468ac89818ab99d3ef70e3ff70f08aa70fdc516a820005",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b25b69cff26d16f068a5fca2df50c4eb6abc999f7ed070b80e4bd6c54d52d44a"
+        },
+        "nonvacuity": "The least positive values are admissible, as is d = e = t = 2 with k = 4 and k′ = 5, the instance used by the fixed counterexample.",
+        "preparer": "site-publication-220df8e5a45aceff9f81f73ca467283ac65ea661",
+        "reviewer": "site-review-HKPrlPuYAS5rK7Sgdbc_vq3dGd5QFcjmzSoUXo2hEus",
+        "source_sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814",
+        "target_digest": "099ca132f75272483266577e0e5b12844a1d0f4f1a716dde88f9be20b519f214"
+      },
       "source": {
         "authors": [
           "Matthew Duschenes",
@@ -37,7 +61,7 @@
         "revision": "220df8e5a45aceff9f81f73ca467283ac65ea661",
         "sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "099ca132f75272483266577e0e5b12844a1d0f4f1a716dde88f9be20b519f214"
     }
   }

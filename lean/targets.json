@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042408-8236-chaar-concatenation-monotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $d,d_E,t$, let $U$ be Haar distributed on $\\mathrm U(dd_E)$. With a fixed pure environment state $\\nu_E=|0\\rangle\\langle0|$ on $\\mathbb C^{d_E}$, define the channel\n$$\n\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes \\nu_E)U^\\dagger\\right],\\qquad X\\in M_d(\\mathbb C).\n$$\nLet $\\widehat T_{d,d_E}^{(t)}$ be the matrix of the averaged map $\\mathbb E_U[\\Lambda_U^{\\otimes t}]$ in the tensor-product matrix-unit basis. Its $k$-th power gives the order-$t$ moment of $k$ independently sampled channel-Haar (cHaar) channels composed in succession.\n\nIs it true that for every $d,d_E,t\\ge 1$ and $1\\le k\\le k'$,\n$$\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k'}\\bigr\\|_{\\mathrm{HS}}^2\n\\le\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k}\\bigr\\|_{\\mathrm{HS}}^2\\,?\n$$",
+          "title": "Channel-Haar moment norm monotonicity under concatenation",
+          "value": "The inequality asks whether adding independent random channel layers always reduces the Hilbert–Schmidt norm of the ensemble moment operator at fixed system size, environment size and moment order."
+        },
+        "zh": {
+          "statement": "设 $d,d_E,t$ 为正整数，$U$ 按 Haar 概率测度从 $\\mathrm U(dd_E)$ 抽取。在 $\\mathbb C^{d_E}$ 上固定纯态环境 $\\nu_E=|0\\rangle\\langle0|$，定义信道\n$$\n\\Lambda_U(X)=\\operatorname{Tr}_E\\!\\left[U(X\\otimes \\nu_E)U^\\dagger\\right],\\qquad X\\in M_d(\\mathbb C).\n$$\n记 $\\widehat T_{d,d_E}^{(t)}$ 为平均映射 $\\mathbb E_U[\\Lambda_U^{\\otimes t}]$ 在矩阵单位的张量积基下的矩阵。其 $k$ 次幂给出依次串接 $k$ 个独立抽取的信道 Haar（cHaar）信道的 $t$ 阶矩。\n\n是否对所有 $d,d_E,t\\ge 1$ 和 $1\\le k\\le k'$ 都有\n$$\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k'}\\bigr\\|_{\\mathrm{HS}}^2\n\\le\n\\bigl\\|(\\widehat T_{d,d_E}^{(t)})^{k}\\bigr\\|_{\\mathrm{HS}}^2\\,?\n$$",
+          "title": "信道 Haar 矩算子的范数在串接下是否单调不增",
+          "value": "这个不等式问的是，在系统维数、环境维数和矩阶数固定时，增加独立随机信道的层数是否总会使系综矩算子的希尔伯特–施密特范数不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Duschenes",
+          "Diego García-Martín",
+          "Zoë Holmes",
+          "M. Cerezo"
+        ],
+        "locator": "Appendix B, Conjecture 1 (Hierarchy of Haar, cHaar, Depolarize Ensembles), p. 32, Eq. (B93), second inequality.",
+        "path": "README.md",
+        "prior_credit": "Duschenes, García-Martín, Holmes and Cerezo posed the concatenation inequality. TrureTuring refutes it with an exact finite-dimensional counterexample in CHaarConcatenationNonmonotone.result at the cited fixed revision.",
+        "revision": "220df8e5a45aceff9f81f73ca467283ac65ea661",
+        "sha256": "e97d7bfe1d8507b2a4a793dedf9f88ee8bb0fca7036830eeef0bbc41381e0814"
+      },
+      "state": "preparing",
+      "target_digest": "099ca132f75272483266577e0e5b12844a1d0f4f1a716dde88f9be20b519f214"
+    }
+  }
 }
